@@ -5,9 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Игра на реакцию</title>
   <link rel="stylesheet" href="css.css"/>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
-<script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=QZs30F-ItVvyG2XMspPKkCVRWhMl7DfhkkTrzEb2f-BGIiG1-I-yo2rCxFDgrH9hJqKv1PlBkLkRaGuqqsQPJFVBwi092xDAFUOu6UujMdmXXs4LVUONlNw8itmycViE2xlHKBiMGJKsgWy_Elw7pp4ukRV_PRUnewYasoeIIkvBWYcLWpj2HOynTfGQfcK0SMW0JR-0-hsPPEln0p6NKzd8-HuXjFgzktBHG_2jzJhz89xBFuLzzGi4Y_TecLns-gJY6MhLzv9yk5h9ejFdaA" charset="UTF-8"></script></head>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script></head>
 <body>
+
+<div class="panel" id="user-panel" style="display:none;">
+  <button id="achievementsBtn"> Достижения</button>
+  <span id="current-username"></span>
+  <button id="leaderboardBtn">Рейтинг</button>
+  <button id="dailyTasksBtn">Задания</button>
+  <span id="points-balance">🪙</span>
+  <button id="logoutBtn">Выйти</button>
+</div>
 
   <div id="ui">
     <div class="panel">
@@ -26,13 +34,34 @@
 
   <div id="game-area"></div>
 
-  <div id="name-modal">
-    <div class="modal-box">
-      <h3>Введите имя</h3>
-      <input id="playerName" type="text" placeholder="Имя игрока" maxlength="15"/>
-      <button id="saveNameBtn">Сохранить</button>
-    </div>
+<div id="name-modal">
+  <div class="modal-box">
+    <h3 id="auth-title">Вход в аккаунт</h3>
+
+    <form id="auth-form">
+      <input id="auth-username" type="text"
+             placeholder="Имя пользователя"
+             autocomplete="username" required/>
+
+      <input id="auth-email" type="email"
+             placeholder="Электронная почта"
+             autocomplete="email"
+             style="display:none;"/>
+
+      <input id="auth-password" type="password"
+             placeholder="Пароль"
+             autocomplete="current-password" required/>
+
+      <p id="auth-error" style="color:#ff5555;"></p>
+
+      <button id="auth-submit" type="submit">Войти</button>
+    </form>
+
+    <button id="auth-switch" type="button">
+      Нет аккаунта? Зарегистрироваться
+    </button>
   </div>
+</div>
 
   <div id="dragstart-screen" style="display:none;">
     <div class="dragstart-overlay"></div>
@@ -71,6 +100,58 @@
     </div>
   </div>
 
+<div id="achievements-modal" class="info-modal" style="display:none;">
+  <div class="info-modal-box">
+    <div class="info-modal-header">
+      <h2>Достижения</h2>
+      <button id="closeAchievementsBtn" type="button">✕</button>
+    </div>
+
+    <p id="achievements-summary"></p>
+
+    <div id="achievements-list"></div>
+  </div>
+</div>
+
+<dialog id="leaderboard-modal">
+  <div class="leaderboard-header">
+    <h2>Таблица лидеров</h2>
+    <button id="closeLeaderboardBtn">✕</button>
+  </div>
+
+  <select id="leaderboard-level">
+    <option value="easy">Легко</option>
+    <option value="medium">Средне</option>
+    <option value="hard">Сложно</option>
+  </select>
+
+  <div id="leaderboard-list"></div>
+</dialog>
+
+<dialog id="daily-tasks-modal">
+  <div class="daily-tasks-header">
+    <h2>Ежедневные задания</h2>
+    <button id="closeDailyTasksBtn">✕</button>
+  </div>
+
+  <div class="daily-balance">
+    Бонусные очки:
+    <strong id="daily-balance-value">—</strong>
+  </div>
+
+  <div id="daily-tasks-list"></div>
+</dialog>
+
+<dialog id="public-profile-modal">
+  <div class="public-profile-header">
+    <h2>Профиль игрока</h2>
+    <button id="closePublicProfileBtn">✕</button>
+  </div>
+
+  <div id="public-profile-content"></div>
+</dialog>
+
+  <script src="api.js"></script>
   <script src="java.js"></script>
 
 </body>

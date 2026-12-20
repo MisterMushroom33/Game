@@ -4,9 +4,9 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from .models import UserProfile
 from .serializers import (
     UserRegistrationSerializer,
-    UserProfileSerializer
+    UserProfileSerializer,
+    PublicProfileSerializer
 )
-
 
 class UserRegistrationView(generics.CreateAPIView):
 
@@ -25,7 +25,7 @@ class UserProfileView(generics.RetrieveUpdateAPIView):
 
 class PublicProfileView(generics.RetrieveAPIView):
 
-    serializer_class = UserProfileSerializer
+    serializer_class = PublicProfileSerializer
     permission_classes = [AllowAny]
 
     def get_object(self):

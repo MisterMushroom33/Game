@@ -1,3 +1,7 @@
+from datetime import datetime, date, timedelta
+from django.utils import timezone
+from openpyxl.styles import Font, PatternFill, Alignment
+from openpyxl.utils import get_column_letter
 from django.contrib import admin, messages
 from django.contrib.admin.helpers import ActionForm
 from django import forms
@@ -78,12 +82,56 @@ def export_selected_to_xlsx(modeladmin, request, queryset):
         for name in selected_fields:
             value = getattr(obj, name)
 
-            if value is not None:
+            if isinstance(value, datetime):
+                if timezone.is_aware(value):
+                    value = timezone.localtime(value)
+                    value = value.replace(tzinfo=None)
+
+            elif value is not None and not isinstance(
+                value, (int, float, bool, date, timedelta)
+            ):
                 value = str(value)
 
             row.append(value)
 
         worksheet.append(row)
+
+        for cell in worksheet[worksheet.max_row]:
+            if isinstance(cell.value, str):
+                cell.data_type = 's'
+            elif isinstance(cell.value, datetime):
+                cell.number_format = 'dd.mm.yyyy hh:mm:ss'
+            elif isinstance(cell.value, timedelta):
+                cell.number_format = '[h]:mm:ss'
+
+    for cell in worksheet[1]:
+        cell.font = Font(bold=True, color='FFFFFF')
+        cell.fill = PatternFill(
+            fill_type='solid',
+            fgColor='26354A'
+        )
+        cell.alignment = Alignment(
+            horizontal='center',
+            vertical='center'
+        )
+
+    for column in worksheet.columns:
+        max_length = max(
+            len(str(cell.value))
+            if cell.value is not None else 0
+            for cell in column
+        )
+
+        column_letter = get_column_letter(column[0].column)
+
+        worksheet.column_dimensions[column_letter].width = min(
+            max(max_length + 4, 12),
+            60
+        )
+
+    worksheet.row_dimensions[1].height = 25
+    worksheet.freeze_panes = 'A2'
+    worksheet.auto_filter.ref = worksheet.dimensions
 
     response = HttpResponse(
         content_type=(
@@ -103,6 +151,10 @@ def export_selected_to_xlsx(modeladmin, request, queryset):
 
 class ExportAdminMixin:
     actions = [export_selected_to_xlsx]
+
+    def __init__(self, model, admin_site):
+        super().__init__(model, admin_site)
+        self.action_form = create_export_form(model)
 
 
 @admin.register(GameSession)

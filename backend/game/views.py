@@ -1,3 +1,4 @@
+from django.utils import timezone
 from django.db import transaction
 from rest_framework.exceptions import ValidationError
 from rest_framework import viewsets, generics
@@ -138,5 +139,6 @@ class UserDailyTaskListView(generics.ListAPIView):
         assign_daily_tasks(self.request.user)
 
         return UserDailyTask.objects.filter(
-            user=self.request.user
+            user=self.request.user,
+            assigned_date=timezone.localdate()
         ).select_related('task')

@@ -267,3 +267,382 @@ button, select {
   background: rgba(76, 255, 145, 0.15);
   color: #4cff91;
 }
+
+#user-panel {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 12px;
+    z-index: 1000;
+}
+
+#current-username {
+    color: white;
+    font-weight: bold;
+}
+
+#logoutBtn {
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+/* Achievements modal */
+
+.info-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+}
+
+.info-modal-box {
+    background: #1e1e2f;
+    color: white;
+    width: 480px;
+    max-width: 90vw;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 24px;
+    border-radius: 16px;
+    box-sizing: border-box;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.info-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.info-modal-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+#achievements-summary {
+    color: #b5b5cc;
+    margin-bottom: 18px;
+}
+
+#achievements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.achievement-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: #2a2a40;
+    border: 1px solid transparent;
+    border-radius: 12px;
+}
+
+.achievement-card.unlocked {
+    border-color: #d4af37;
+}
+
+.achievement-card.locked {
+    opacity: 0.5;
+}
+
+.achievement-icon {
+    font-size: 30px;
+}
+
+.achievement-info {
+    flex: 1;
+}
+
+.achievement-info h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.achievement-info p {
+    margin: 4px 0;
+    font-size: 13px;
+    color: #b5b5cc;
+}
+
+.achievement-status {
+    color: #4cff91;
+    font-size: 12px;
+}
+
+#achievementsBtn {
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+#leaderboard-modal {
+    width: 540px;
+    max-width: 90vw;
+    max-height: 80vh;
+    box-sizing: border-box;
+    padding: 26px;
+    background: #1e1e2f;
+    color: white;
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    overflow-y: auto;
+}
+
+#leaderboard-modal::backdrop {
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+}
+
+.leaderboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.leaderboard-header h2 {
+    margin: 0;
+}
+
+#leaderboard-level {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.leaderboard-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 80px;
+    align-items: center;
+    gap: 12px;
+    background: #2a2a40;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+}
+
+.leaderboard-row > span {
+    overflow-wrap: anywhere;
+}
+
+.leaderboard-row > :last-child {
+    text-align: right;
+}
+
+.leaderboard-row.first-place {
+    border: 1px solid gold;
+}
+
+.leaderboard-empty {
+    text-align: center;
+    padding: 25px;
+    color: #b5b5c9;
+}
+
+#leaderboard-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+}
+
+#points-balance {
+    color: gold;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+#daily-tasks-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 540px;
+    max-width: 90vw;
+    max-height: 80vh;
+    box-sizing: border-box;
+    padding: 26px;
+    background: #1e1e2f;
+    color: white;
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    overflow-y: auto;
+}
+
+#daily-tasks-modal::backdrop {
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+}
+
+.daily-tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.daily-tasks-header h2 {
+    margin: 0;
+}
+
+.daily-balance {
+    background: #2a2a40;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+#daily-balance-value {
+    color: gold;
+}
+
+.daily-task-card {
+    background: #2a2a40;
+    padding: 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.daily-task-card.completed {
+    border-color: #4cff91;
+}
+
+.daily-task-card h3 {
+    margin: 0 0 8px;
+}
+
+.daily-task-card p {
+    color: #b5b5c9;
+    margin: 6px 0;
+}
+
+.task-progress-track {
+    height: 9px;
+    background: #414157;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.task-progress-fill {
+    height: 100%;
+    background: #a78bfa;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+.completed .task-progress-fill {
+    background: #4cff91;
+}
+
+.task-status {
+    font-size: 14px;
+    color: #b5b5c9;
+}
+
+.completed .task-status {
+    color: #4cff91;
+}
+
+.task-reward {
+    color: gold;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+#daily-tasks-modal {
+    max-height: 90vh;
+}
+
+.daily-tasks-header {
+    position: sticky;
+    top: 0;
+    background: #1e1e2f;
+    z-index: 2;
+    padding: 10px 0;
+}
+
+#public-profile-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 380px;
+    max-width: 90vw;
+    max-height: 90vh;
+    padding: 25px;
+    background: #1e1e2f;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.6);
+}
+
+#public-profile-modal::backdrop {
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+}
+
+.public-profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.public-profile-header h2 {
+    margin: 0;
+}
+
+#public-profile-content {
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.public-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 15px;
+    background: #2a2a40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+
+.public-profile-bio {
+    color: #b8b8cc;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.leaderboard-username {
+    background: transparent;
+    border: none;
+    color: white;
+    font: inherit;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+.leaderboard-username:hover {
+    color: #a78bfa;
+    text-decoration: underline;
+}

@@ -45,5 +45,22 @@ class UserProfileSerializer(serializers.ModelSerializer):
             'email',
             'avatar',
             'bio',
-            'date_of_birth'
+            'date_of_birth',
+            'points_balance'
         )
+        read_only_fields = ('points_balance',)
+
+class PublicProfileSerializer(serializers.ModelSerializer):
+    username = serializers.CharField(
+        source='user.username',
+        read_only=True
+    )
+
+    class Meta:
+        model = UserProfile
+        fields = (
+            'username',
+            'avatar',
+            'bio'
+        )
+        read_only_fields = fields
