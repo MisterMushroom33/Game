@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Игра на реакцию</title>
+  <link rel="stylesheet" href="css.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+<script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=QZs30F-ItVvyG2XMspPKkCVRWhMl7DfhkkTrzEb2f-BGIiG1-I-yo2rCxFDgrH9hJqKv1PlBkLkRaGuqqsQPJFVBwi092xDAFUOu6UujMdmXXs4LVUONlNw8itmycViE2xlHKBiMGJKsgWy_Elw7pp4ukRV_PRUnewYasoeIIkvBWYcLWpj2HOynTfGQfcK0SMW0JR-0-hsPPEln0p6NKzd8-HuXjFgzktBHG_2jzJhz89xBFuLzzGi4Y_TecLns-gJY6MhLzv9yk5h9ejFdaA" charset="UTF-8"></script></head>
+<body>
+
+  <div id="ui">
+    <div class="panel">
+      <div>Очки: <span id="score">0</span></div>
+      <div>Время: <span id="time">0</span></div>
+    </div>
+    <div class="panel">
+      <button id="startBtn">Старт</button>
+      <select id="levelSelect">
+        <option value="easy">Легко</option>
+        <option value="medium">Средне</option>
+        <option value="hard">Сложно</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="game-area"></div>
+
+  <div id="name-modal">
+    <div class="modal-box">
+      <h3>Введите имя</h3>
+      <input id="playerName" type="text" placeholder="Имя игрока" maxlength="15"/>
+      <button id="saveNameBtn">Сохранить</button>
+    </div>
+  </div>
+
+  <div id="dragstart-screen" style="display:none;">
+    <div class="dragstart-overlay"></div>
+    <div class="dragstart-box">
+      <h2>Выбери уровень</h2>
+      <p>Перетащи карточку в зону запуска</p>
+      <div class="level-cards">
+        <div class="level-card" draggable="true" data-level="easy">
+          <div class="card-icon"></div>
+          <div class="card-title">Легко</div>
+          <div class="card-desc">40 сек · 1 цель</div>
+        </div>
+        <div class="level-card" draggable="true" data-level="medium">
+          <div class="card-icon"></div>
+          <div class="card-title">Средне</div>
+          <div class="card-desc">30 сек · 2 цели</div>
+        </div>
+        <div class="level-card" draggable="true" data-level="hard">
+          <div class="card-icon"></div>
+          <div class="card-title">Сложно</div>
+          <div class="card-desc">20 сек · 3 цели</div>
+        </div>
+      </div>
+      <div id="launch-zone">
+        <span id="launch-zone-text">⬇ Перетащи сюда ⬇</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="level-tutorial" class="hidden">
+    <div class="tutorial-overlay"></div>
+    <div class="tutorial-box">
+      <h2 id="tutorial-title">Уровень</h2>
+      <p id="tutorial-text"></p>
+      <button id="tutorial-btn">Понятно!</button>
+    </div>
+  </div>
+
+  <script src="java.js"></script>
+
+</body>
+</html>

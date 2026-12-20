@@ -1,0 +1,269 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  overflow: hidden;
+  background: radial-gradient(circle at top, #1b1b2f, #0b0b10);
+  color: white;
+}
+
+#ui {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+}
+
+.panel {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 10px 15px;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+}
+
+button, select {
+  margin-top: 5px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#game-area {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.target {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff4d4d, #b30000);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+  cursor: pointer;
+
+  animation: spawn 0.15s ease;
+  transition: transform 0.1s ease, opacity 0.2s ease;
+}
+
+.target:active {
+  transform: scale(0.85);
+}
+
+@keyframes spawn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.target.die {
+  animation: fadeOut 0.2s forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+#name-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-box {
+  background: #1e1e2f;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  width: 250px;
+}
+
+.modal-box input {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .target {
+    width: 50px;
+    height: 50px;
+  }
+
+  #ui {
+    flex-direction: column;
+  }
+
+  .panel {
+    font-size: 14px;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+#level-tutorial {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
+
+.tutorial-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.tutorial-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background: #1e1e2f;
+  padding: 20px;
+  border-radius: 12px;
+  width: 280px;
+  text-align: center;
+
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.tutorial-box h2 {
+  margin-bottom: 10px;
+}
+
+.tutorial-box p {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 15px;
+}
+
+.tutorial-box button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* Drag */
+#dragstart-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dragstart-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+}
+.dragstart-box {
+  position: relative;
+  z-index: 1;
+  background: #1e1e2f;
+  border-radius: 16px;
+  padding: 30px 24px;
+  text-align: center;
+  width: 360px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.6);
+}
+.dragstart-box h2 {
+  margin-bottom: 6px;
+  font-size: 22px;
+}
+.dragstart-box p {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+.level-cards {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.level-card {
+  background: #2a2a40;
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 14px 12px;
+  width: 90px;
+  cursor: grab;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  user-select: none;
+}
+.level-card:active {
+  cursor: grabbing;
+}
+.level-card.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+.level-card:hover {
+  border-color: rgba(255,255,255,0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+.card-icon {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+.card-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+.card-desc {
+  font-size: 11px;
+  opacity: 0.6;
+}
+#launch-zone {
+  border: 2px dashed rgba(255,255,255,0.3);
+  border-radius: 12px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  opacity: 0.6;
+  transition: border-color 0.2s, opacity 0.2s, background 0.2s;
+}
+#launch-zone.dragover {
+  border-color: #4cff91;
+  opacity: 1;
+  background: rgba(76, 255, 145, 0.08);
+  color: #4cff91;
+}
+#launch-zone.success {
+  border-color: #4cff91;
+  background: rgba(76, 255, 145, 0.15);
+  color: #4cff91;
+}
